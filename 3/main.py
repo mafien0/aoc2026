@@ -21,9 +21,9 @@ def first():
 
             y1 = min(i[0], k[0])
             y2 = max(i[0], k[0])
-            d = y2-y1
-            x1 = i[1] # x are the same of both
-            x2 = i[1]+d
+            d = y2 - y1
+            x1 = i[1]  # x are the same of both
+            x2 = i[1] + d
 
             try:
                 if grid[y1][x2] != "#":
@@ -37,6 +37,7 @@ def first():
             if square not in valid_squares:
                 valid_squares.add(square)
     return len(valid_squares)
+
 
 def second():
     valid_squares = set()
@@ -75,6 +76,7 @@ def second():
                     valid_squares.add(square)
 
     return len(valid_squares)
+
 
 print(f"First:  {first()}")
 print(f"Second: {second()}")

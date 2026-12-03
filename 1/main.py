@@ -1,4 +1,3 @@
-# It doesn't work i fucked up original version
 DATA_FILE = "input.txt"
 OFTEN_LEN = 3
 
@@ -22,8 +21,7 @@ def safe_get(l, i, n):
 def mult(l):
     n = safe_get(l, 0, 1)
     for i in range(1, len(l)):
-        print(n, l[i])
-        n *= i
+        n *= l[i]
     return n
 
 
@@ -53,6 +51,7 @@ def second():
                 prepend(rare_n, n, i)
                 break
     return mult(rare_n)
+
 
 print(f"First: {first()}")
 print(f"Second: {second()}")
