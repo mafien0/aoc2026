@@ -12,7 +12,33 @@ for y in range(len(grid)):
             tree_coords.append((y, x))
 
 
-def find_squares():
+def first():
+    valid_squares = set()
+    for i in tree_coords:
+        for k in tree_coords:
+            if i[0] == k[0] or i[1] != k[1]:
+                continue
+
+            y1 = min(i[0], k[0])
+            y2 = max(i[0], k[0])
+            d = y2-y1
+            x1 = i[1] # x are the same of both
+            x2 = i[1]+d
+
+            try:
+                if grid[y1][x2] != "#":
+                    continue
+                if grid[y2][x2] != "#":
+                    continue
+            except IndexError:
+                continue
+
+            square = ((y1, x1), (y2, x2))
+            if square not in valid_squares:
+                valid_squares.add(square)
+    return len(valid_squares)
+
+def second():
     valid_squares = set()
     tree_set = set(tree_coords)
 
@@ -48,8 +74,7 @@ def find_squares():
                     )
                     valid_squares.add(square)
 
-    return valid_squares
+    return len(valid_squares)
 
-
-squares = find_squares()
-print(len(squares))
+print(f"First:  {first()}")
+print(f"Second: {second()}")
